@@ -183,7 +183,7 @@ export function EditorialHero({ onSelectCategory }: EditorialHeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-display font-extrabold text-[clamp(2.55rem,6vw,4.85rem)] leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]"
+            className="mt-5 font-logo-script font-normal text-[clamp(2.85rem,6.5vw,5.4rem)] leading-[1.15] tracking-normal text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.52)]"
           >
             Kırşehir&apos;in{" "}
             <span className="text-[#B7F370]">Taptaze</span> ve{" "}
