@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { ProductsProvider } from "./context/ProductsContext";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { ProductModal } from "./components/ProductModal";
@@ -10,6 +11,7 @@ import { HarvestPage } from "./pages/HarvestPage";
 import { ContactPage } from "./pages/ContactPage";
 import { GalleryPage } from "./pages/GalleryPage";
 import { MillPage } from "./pages/MillPage";
+import { AdminPage } from "./pages/AdminPage";
 import type { Product } from "./data/products";
 
 function ScrollToTop() {
@@ -21,7 +23,18 @@ function ScrollToTop() {
 }
 
 function AppShell() {
+  const { pathname } = useLocation();
   const [inspectedProduct, setInspectedProduct] = useState<Product | null>(null);
+  const isAdmin = pathname.startsWith("/admin");
+
+  if (isAdmin) {
+    return (
+      <>
+        <ScrollToTop />
+        <AdminPage />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFBF7] text-[#16290A]">
@@ -59,8 +72,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <ProductsProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </ProductsProvider>
   );
 }

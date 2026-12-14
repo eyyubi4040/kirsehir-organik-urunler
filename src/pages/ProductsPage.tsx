@@ -4,16 +4,17 @@ import { Search, SlidersHorizontal, Sprout } from "lucide-react";
 import { ProductCard } from "../components/ProductCard";
 import {
   CATEGORIES,
-  PRODUCTS,
   type Product,
   type ProductCategory,
 } from "../data/products";
+import { useProducts } from "../context/ProductsContext";
 
 interface ProductsPageProps {
   onInspectProduct: (product: Product) => void;
 }
 
 export function ProductsPage({ onInspectProduct }: ProductsPageProps) {
+  const { products } = useProducts();
   const [category, setCategory] = useState<ProductCategory>("Tümü");
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc">(
@@ -22,7 +23,7 @@ export function ProductsPage({ onInspectProduct }: ProductsPageProps) {
 
   const visibleProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = PRODUCTS.filter((p) => {
+    const filtered = products.filter((p) => {
       const catMatch = category === "Tümü" || p.category === category;
       const textMatch =
         !q ||
@@ -40,7 +41,7 @@ export function ProductsPage({ onInspectProduct }: ProductsPageProps) {
       return [...filtered].sort((a, b) => b.variants[0].price - a.variants[0].price);
     }
     return filtered;
-  }, [category, query, sortBy]);
+  }, [products, category, query, sortBy]);
 
   return (
     <div className="pt-12 pb-24 min-h-screen bg-[#FAFBF7] text-[#16290A]">
@@ -49,7 +50,7 @@ export function ProductsPage({ onInspectProduct }: ProductsPageProps) {
         <div className="rounded-3xl bg-gradient-to-r from-[#EFFCE0] via-[#FAFBF7] to-[#FFF7E0] border border-[#6AC419]/15 p-8 sm:p-10 mb-8">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#44820C] text-xs font-bold shadow-xs">
             <Sprout className="w-4 h-4 text-[#6AC419]" />
-            <span>Kırşehir Organik Kiler • {PRODUCTS.length} Doğal Ürün</span>
+            <span>Kırşehir Organik Kiler • {products.length} Doğal Ürün</span>
           </span>
           <h1 className="mt-4 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#16290A]">
             Doğal Ürünler &amp; <span className="text-[#6AC419]">Kuru Baklagiller</span>
@@ -67,8 +68,8 @@ export function ProductsPage({ onInspectProduct }: ProductsPageProps) {
               const active = category === cat;
               const count =
                 cat === "Tümü"
-                  ? PRODUCTS.length
-                  : PRODUCTS.filter((p) => p.category === cat).length;
+                  ? products.length
+                  : products.filter((p) => p.category === cat).length;
               return (
                 <button
                   key={cat}

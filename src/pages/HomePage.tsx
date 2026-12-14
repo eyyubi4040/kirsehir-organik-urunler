@@ -27,11 +27,11 @@ import {
   CATEGORIES,
   FAQS,
   HARVEST_CALENDAR,
-  PRODUCTS,
   TESTIMONIALS,
   type Product,
   type ProductCategory,
 } from "../data/products";
+import { useProducts } from "../context/ProductsContext";
 
 interface HomePageProps {
   onInspectProduct: (product: Product) => void;
@@ -72,16 +72,17 @@ const SEASON_THEMES = [
 ];
 
 export function HomePage({ onInspectProduct }: HomePageProps) {
+  const { products } = useProducts();
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("Tümü");
   const [activeSeasonIdx, setActiveSeasonIdx] = useState(1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const filteredProducts =
     activeCategory === "Tümü"
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === activeCategory);
+      ? products
+      : products.filter((p) => p.category === activeCategory);
 
-  const legumesProducts = PRODUCTS.filter((p) => p.category === "Baklagil & Tahıl");
+  const legumesProducts = products.filter((p) => p.category === "Baklagil & Tahıl");
   const activeSeason = HARVEST_CALENDAR[activeSeasonIdx];
 
   return (
@@ -211,7 +212,7 @@ export function HomePage({ onInspectProduct }: HomePageProps) {
               to="/urunler"
               className="inline-flex items-center gap-2 text-sm font-bold text-[#44820C] hover:text-[#6AC419] transition-colors shrink-0 group"
             >
-              <span>Detaylı Arama &amp; Tüm Katalog ({PRODUCTS.length})</span>
+              <span>Detaylı Arama &amp; Tüm Katalog ({products.length})</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -222,8 +223,8 @@ export function HomePage({ onInspectProduct }: HomePageProps) {
               const active = activeCategory === cat;
               const count =
                 cat === "Tümü"
-                  ? PRODUCTS.length
-                  : PRODUCTS.filter((p) => p.category === cat).length;
+                  ? products.length
+                  : products.filter((p) => p.category === cat).length;
               return (
                 <button
                   key={cat}
